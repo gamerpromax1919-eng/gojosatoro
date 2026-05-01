@@ -1,0 +1,1545 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SATORU GOJO — The Strongest</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;500;700&display=swap');
+
+  :root {
+    --cyan: #00f0ff;
+    --purple: #b026ff;
+    --deep-purple: #1a0033;
+    --void: #0a0a12;
+    --red: #ff2a4d;
+    --glow-cyan: 0 0 30px rgba(0,240,255,0.8), 0 0 60px rgba(0,240,255,0.4);
+    --glow-purple: 0 0 30px rgba(176,38,255,0.8), 0 0 60px rgba(176,38,255,0.4);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html {
+    scroll-behavior: auto;
+    overflow-x: hidden;
+  }
+
+  body {
+    background: var(--void);
+    color: #fff;
+    font-family: 'Rajdhani', sans-serif;
+    overflow-x: hidden;
+    cursor: none;
+  }
+
+  /* Custom Cursor */
+  .cursor-dot {
+    width: 8px; height: 8px;
+    background: var(--cyan);
+    border-radius: 50%;
+    position: fixed;
+    pointer-events: none;
+    z-index: 99999;
+    transition: transform 0.1s;
+    box-shadow: var(--glow-cyan);
+  }
+  .cursor-ring {
+    width: 40px; height: 40px;
+    border: 2px solid rgba(0,240,255,0.5);
+    border-radius: 50%;
+    position: fixed;
+    pointer-events: none;
+    z-index: 99998;
+    transition: transform 0.15s ease-out, width 0.3s, height 0.3s;
+  }
+
+  /* Layer 1: Deep-Space Void Background */
+  .bg-void {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100vw; height: 100vh;
+    z-index: 0;
+    overflow: hidden;
+  }
+
+  .nebula {
+    position: absolute;
+    width: 200%; height: 200%;
+    top: -50%; left: -50%;
+    background:
+      radial-gradient(ellipse at 20% 50%, rgba(176,38,255,0.15) 0%, transparent 50%),
+      radial-gradient(ellipse at 80% 20%, rgba(139,0,255,0.12) 0%, transparent 50%),
+      radial-gradient(ellipse at 50% 80%, rgba(0,240,255,0.08) 0%, transparent 50%),
+      radial-gradient(ellipse at 60% 40%, rgba(255,42,77,0.06) 0%, transparent 40%);
+    animation: nebulaDrift 30s ease-in-out infinite;
+  }
+
+  @keyframes nebulaDrift {
+    0%, 100% { transform: translate(0, 0) rotate(0deg); }
+    25% { transform: translate(-5%, 3%) rotate(1deg); }
+    50% { transform: translate(3%, -2%) rotate(-1deg); }
+    75% { transform: translate(-2%, -4%) rotate(0.5deg); }
+  }
+
+  .stars {
+    position: absolute;
+    width: 100%; height: 100%;
+    background-image:
+      radial-gradient(2px 2px at 20px 30px, rgba(255,255,255,0.8), transparent),
+      radial-gradient(2px 2px at 40px 70px, rgba(255,255,255,0.6), transparent),
+      radial-gradient(1px 1px at 90px 40px, rgba(255,255,255,0.9), transparent),
+      radial-gradient(1px 1px at 130px 80px, rgba(255,255,255,0.5), transparent),
+      radial-gradient(2px 2px at 160px 30px, rgba(255,255,255,0.7), transparent);
+    background-size: 200px 100px;
+    animation: twinkle 4s ease-in-out infinite alternate;
+  }
+
+  @keyframes twinkle {
+    0% { opacity: 0.5; }
+    100% { opacity: 1; }
+  }
+
+  /* Cursed Energy Wisps */
+  .wisps-container {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100vw; height: 100vh;
+    z-index: 1;
+    pointer-events: none;
+  }
+
+  .wisp {
+    position: absolute;
+    width: 2px;
+    border-radius: 50%;
+    filter: blur(1px);
+    opacity: 0;
+  }
+
+  /* Scroll Container */
+  .scroll-container {
+    position: relative;
+    z-index: 2;
+  }
+
+  /* Hero Section */
+  .hero-section {
+    position: relative;
+    height: 300vh;
+    overflow: hidden;
+  }
+
+  /* Layer 2: Massive SATORU Background Text */
+  .bg-text-layer {
+    position: fixed;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 2;
+    will-change: transform;
+  }
+
+  .bg-text-layer .satoro-text {
+    font-family: 'Orbitron', sans-serif;
+    font-size: clamp(120px, 20vw, 350px);
+    font-weight: 900;
+    color: transparent;
+    -webkit-text-stroke: 2px rgba(0,240,255,0.12);
+    letter-spacing: 20px;
+    white-space: nowrap;
+    position: relative;
+    user-select: none;
+  }
+
+  .bg-text-layer .satoro-text::after {
+    content: 'SATORU';
+    position: absolute;
+    top: 0; left: 0;
+    color: transparent;
+    -webkit-text-stroke: 1px rgba(176,38,255,0.08);
+    transform: translate(10px, 10px);
+  }
+
+  /* Layer 3: 3D Gojo Center */
+  .gojo-container {
+    position: fixed;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 5;
+    will-change: transform;
+    perspective: 1000px;
+  }
+
+  .gojo-card {
+    position: relative;
+    width: min(500px, 60vw);
+    height: min(650px, 75vh);
+    border-radius: 20px;
+    overflow: hidden;
+    transition: transform 0.1s ease-out;
+    box-shadow:
+      0 0 40px rgba(176,38,255,0.3),
+      0 0 80px rgba(176,38,255,0.15),
+      inset 0 0 40px rgba(0,240,255,0.05);
+  }
+
+  .gojo-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center top;
+    filter: contrast(1.1) brightness(1.05);
+  }
+
+  .gojo-overlay {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: linear-gradient(
+      180deg,
+      rgba(10,10,18,0.3) 0%,
+      transparent 30%,
+      transparent 60%,
+      rgba(10,10,18,0.9) 100%
+    );
+    pointer-events: none;
+  }
+
+  .gojo-energy-border {
+    position: absolute;
+    top: -2px; left: -2px;
+    right: -2px; bottom: -2px;
+    border-radius: 22px;
+    background: conic-gradient(
+      from 0deg,
+      transparent,
+      var(--cyan),
+      transparent,
+      var(--purple),
+      transparent
+    );
+    opacity: 0.6;
+    animation: energyRotate 4s linear infinite;
+    z-index: -1;
+    mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    mask-composite: exclude;
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    padding: 2px;
+  }
+
+  @keyframes energyRotate {
+    0% { filter: hue-rotate(0deg); }
+    100% { filter: hue-rotate(360deg); }
+  }
+
+  .six-eyes-glow {
+    position: absolute;
+    top: 28%; left: 50%;
+    transform: translateX(-50%);
+    width: 60px; height: 15px;
+    background: radial-gradient(ellipse, rgba(0,240,255,0.9), rgba(0,200,255,0.3), transparent);
+    border-radius: 50%;
+    filter: blur(4px);
+    animation: sixEyesPulse 2s ease-in-out infinite;
+    opacity: 0.8;
+  }
+
+  @keyframes sixEyesPulse {
+    0%, 100% { opacity: 0.6; transform: translateX(-50%) scale(1); }
+    50% { opacity: 1; transform: translateX(-50%) scale(1.3); }
+  }
+
+  /* Layer 4: Floating UI Cards */
+  .ui-cards-layer {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100vw; height: 100vh;
+    z-index: 6;
+    pointer-events: none;
+  }
+
+  .ui-card {
+    position: absolute;
+    background: rgba(10,10,18,0.7);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(0,240,255,0.15);
+    border-radius: 16px;
+    padding: 20px 24px;
+    color: #fff;
+    pointer-events: auto;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    will-change: transform;
+  }
+
+  .ui-card:hover {
+    box-shadow: 0 0 30px rgba(0,240,255,0.2);
+    border-color: rgba(0,240,255,0.4);
+  }
+
+  .ui-card .card-label {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 9px;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    color: var(--cyan);
+    margin-bottom: 8px;
+    opacity: 0.7;
+  }
+
+  .ui-card .card-value {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 22px;
+    font-weight: 700;
+  }
+
+  .ui-card .card-bar {
+    width: 100%; height: 4px;
+    background: rgba(255,255,255,0.1);
+    border-radius: 2px;
+    margin-top: 12px;
+    overflow: hidden;
+  }
+
+  .ui-card .card-bar-fill {
+    height: 100%;
+    border-radius: 2px;
+    background: linear-gradient(90deg, var(--cyan), var(--purple));
+  }
+
+  .card-1 { top: 12%; left: 5%; }
+  .card-2 { top: 20%; right: 8%; }
+  .card-3 { bottom: 25%; left: 8%; }
+  .card-4 { bottom: 15%; right: 5%; }
+
+  /* Foreground GOJO Text */
+  .fg-text-layer {
+    position: fixed;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 8;
+    will-change: transform;
+    pointer-events: none;
+  }
+
+  .fg-text-layer .gojo-kinetic {
+    font-family: 'Orbitron', sans-serif;
+    font-size: clamp(60px, 12vw, 180px);
+    font-weight: 900;
+    background: linear-gradient(135deg, #fff 0%, var(--cyan) 50%, var(--purple) 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    letter-spacing: 15px;
+    white-space: nowrap;
+    text-shadow: none;
+    filter: drop-shadow(0 0 20px rgba(0,240,255,0.3));
+  }
+
+  .gojo-kinetic .letter {
+    display: inline-block;
+    opacity: 0;
+    transform: translateY(80px) rotateX(90deg);
+  }
+
+  /* Hollow Purple Button */
+  .explore-container {
+    position: fixed;
+    bottom: 8%;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 10;
+  }
+
+  .explore-btn {
+    position: relative;
+    width: 120px; height: 120px;
+    border-radius: 50%;
+    border: none;
+    cursor: none;
+    background: radial-gradient(circle at 40% 40%,
+      rgba(176,38,255,0.9),
+      rgba(139,0,255,0.7),
+      rgba(100,0,200,0.5)
+    );
+    box-shadow:
+      0 0 40px rgba(176,38,255,0.6),
+      0 0 80px rgba(176,38,255,0.3),
+      0 0 120px rgba(176,38,255,0.15),
+      inset 0 0 30px rgba(255,255,255,0.1);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: visible;
+  }
+
+  .explore-btn::before {
+    content: '';
+    position: absolute;
+    width: 130%; height: 130%;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(176,38,255,0.2), transparent 70%);
+    animation: orbPulse 3s ease-in-out infinite;
+  }
+
+  @keyframes orbPulse {
+    0%, 100% { transform: scale(1); opacity: 0.5; }
+    50% { transform: scale(1.2); opacity: 0.8; }
+  }
+
+  .explore-btn .btn-text {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    color: #fff;
+    text-transform: uppercase;
+    z-index: 2;
+    text-shadow: 0 0 10px rgba(255,255,255,0.5);
+  }
+
+  .explore-btn:hover {
+    transform: scale(1.1);
+    box-shadow:
+      0 0 60px rgba(176,38,255,0.8),
+      0 0 100px rgba(176,38,255,0.5),
+      0 0 150px rgba(176,38,255,0.2),
+      inset 0 0 40px rgba(255,255,255,0.15);
+  }
+
+  .explore-btn.active {
+    animation: purpleCollapse 0.6s ease-in-out;
+  }
+
+  @keyframes purpleCollapse {
+    0% { transform: scale(1); }
+    30% { transform: scale(0.3); }
+    50% { transform: scale(1.5); }
+    100% { transform: scale(1); }
+  }
+
+  /* Gravitational particles */
+  .grav-particle {
+    position: fixed;
+    width: 4px; height: 4px;
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 9;
+  }
+
+  /* Cyan Exposure Flash */
+  .flash-overlay {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100vw; height: 100vh;
+    background: radial-gradient(circle, rgba(0,240,255,0.8), rgba(0,200,255,0.5), transparent);
+    z-index: 100;
+    opacity: 0;
+    pointer-events: none;
+    mix-blend-mode: screen;
+  }
+
+  /* Hollow Purple Screen Invert */
+  .hollow-purple-overlay {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100vw; height: 100vh;
+    z-index: 100;
+    pointer-events: none;
+    opacity: 0;
+    mix-blend-mode: exclusion;
+  }
+
+  /* Scroll Progress */
+  .scroll-progress {
+    position: fixed;
+    top: 0; left: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--cyan), var(--purple), var(--red));
+    z-index: 1000;
+    width: 0%;
+    transition: width 0.1s;
+  }
+
+  /* Section 2: Cursed Techniques */
+  .techniques-section {
+    position: relative;
+    min-height: 200vh;
+    z-index: 10;
+    padding: 100px 5vw;
+  }
+
+  .section-title {
+    font-family: 'Orbitron', sans-serif;
+    font-size: clamp(30px, 5vw, 60px);
+    font-weight: 900;
+    text-align: center;
+    margin-bottom: 80px;
+    background: linear-gradient(90deg, var(--cyan), var(--purple));
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .techniques-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .technique-card {
+    background: rgba(10,10,18,0.6);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(0,240,255,0.1);
+    border-radius: 20px;
+    padding: 40px 30px;
+    transition: all 0.4s ease;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .technique-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: -100%;
+    width: 100%; height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(0,240,255,0.05), transparent);
+    transition: left 0.6s ease;
+  }
+
+  .technique-card:hover::before { left: 100%; }
+
+  .technique-card:hover {
+    border-color: rgba(0,240,255,0.3);
+    transform: translateY(-10px);
+    box-shadow: 0 20px 60px rgba(0,240,255,0.1);
+  }
+
+  .technique-icon {
+    width: 60px; height: 60px;
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 28px;
+    margin-bottom: 20px;
+  }
+
+  .technique-card:nth-child(1) .technique-icon {
+    background: linear-gradient(135deg, rgba(0,240,255,0.2), rgba(0,240,255,0.05));
+    box-shadow: 0 0 20px rgba(0,240,255,0.2);
+  }
+  .technique-card:nth-child(2) .technique-icon {
+    background: linear-gradient(135deg, rgba(255,42,77,0.2), rgba(255,42,77,0.05));
+    box-shadow: 0 0 20px rgba(255,42,77,0.2);
+  }
+  .technique-card:nth-child(3) .technique-icon {
+    background: linear-gradient(135deg, rgba(176,38,255,0.2), rgba(176,38,255,0.05));
+    box-shadow: 0 0 20px rgba(176,38,255,0.2);
+  }
+
+  .technique-name {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 18px;
+    font-weight: 700;
+    margin-bottom: 12px;
+    color: #fff;
+  }
+
+  .technique-desc {
+    font-size: 15px;
+    color: rgba(255,255,255,0.5);
+    line-height: 1.7;
+  }
+
+  .technique-tag {
+    display: inline-block;
+    margin-top: 15px;
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-family: 'Orbitron', sans-serif;
+    letter-spacing: 1px;
+  }
+
+  .technique-card:nth-child(1) .technique-tag {
+    background: rgba(0,240,255,0.1);
+    color: var(--cyan);
+    border: 1px solid rgba(0,240,255,0.2);
+  }
+  .technique-card:nth-child(2) .technique-tag {
+    background: rgba(255,42,77,0.1);
+    color: var(--red);
+    border: 1px solid rgba(255,42,77,0.2);
+  }
+  .technique-card:nth-child(3) .technique-tag {
+    background: rgba(176,38,255,0.1);
+    color: var(--purple);
+    border: 1px solid rgba(176,38,255,0.2);
+  }
+
+  /* Red Pose Section */
+  .red-section {
+    position: relative;
+    min-height: 150vh;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+
+  .red-circle {
+    position: absolute;
+    width: 500px; height: 500px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(255,42,77,0.15), transparent 70%);
+    filter: blur(40px);
+    animation: redPulse 4s ease-in-out infinite;
+  }
+
+  @keyframes redPulse {
+    0%, 100% { transform: scale(1); opacity: 0.5; }
+    50% { transform: scale(1.3); opacity: 0.8; }
+  }
+
+  .red-content {
+    text-align: center;
+    z-index: 2;
+  }
+
+  .red-content h2 {
+    font-family: 'Orbitron', sans-serif;
+    font-size: clamp(40px, 8vw, 120px);
+    font-weight: 900;
+    color: var(--red);
+    text-shadow: 0 0 40px rgba(255,42,77,0.5), 0 0 80px rgba(255,42,77,0.2);
+    margin-bottom: 20px;
+  }
+
+  .red-content p {
+    font-size: 18px;
+    color: rgba(255,255,255,0.6);
+    max-width: 500px;
+    margin: 0 auto;
+    line-height: 1.8;
+  }
+
+  /* Hollow Purple Section */
+  .purple-section {
+    position: relative;
+    min-height: 200vh;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+
+  .purple-void {
+    position: absolute;
+    width: 100%; height: 100%;
+    background: radial-gradient(ellipse at center, rgba(176,38,255,0.2), rgba(10,10,18,1) 70%);
+  }
+
+  .purple-ring {
+    position: absolute;
+    border-radius: 50%;
+    border: 2px solid rgba(176,38,255,0.2);
+    animation: ringExpand 6s ease-in-out infinite;
+  }
+
+  @keyframes ringExpand {
+    0% { transform: scale(0.5); opacity: 0.8; }
+    100% { transform: scale(2); opacity: 0; }
+  }
+
+  .purple-content {
+    text-align: center;
+    z-index: 2;
+  }
+
+  .purple-content h2 {
+    font-family: 'Orbitron', sans-serif;
+    font-size: clamp(40px, 8vw, 100px);
+    font-weight: 900;
+    background: linear-gradient(135deg, #b026ff, #ff66cc, #b026ff);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-size: 200% 200%;
+    animation: purpleShift 4s ease-in-out infinite;
+    margin-bottom: 20px;
+  }
+
+  @keyframes purpleShift {
+    0%, 100% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+  }
+
+  .purple-content p {
+    font-size: 18px;
+    color: rgba(255,255,255,0.5);
+    max-width: 600px;
+    margin: 0 auto;
+    line-height: 1.8;
+  }
+
+  /* Footer */
+  .footer {
+    position: relative;
+    z-index: 10;
+    padding: 60px 5vw;
+    text-align: center;
+    border-top: 1px solid rgba(0,240,255,0.1);
+  }
+
+  .footer p {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 12px;
+    letter-spacing: 3px;
+    color: rgba(255,255,255,0.3);
+  }
+
+  /* Responsive */
+  @media (max-width: 768px) {
+    .ui-card { display: none; }
+    .bg-text-layer .satoro-text { font-size: 80px; }
+    .gojo-card { width: 80vw; height: 70vh; }
+  }
+
+  /* Shatter Effect */
+  .shatter-particle {
+    position: fixed;
+    background: rgba(0,240,255,0.8);
+    pointer-events: none;
+    z-index: 99;
+  }
+
+  /* Loading Screen */
+  .loader {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100vw; height: 100vh;
+    background: var(--void);
+    z-index: 10000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 30px;
+  }
+
+  .loader-ring {
+    width: 80px; height: 80px;
+    border-radius: 50%;
+    border: 3px solid rgba(0,240,255,0.1);
+    border-top-color: var(--cyan);
+    animation: loaderSpin 1s linear infinite;
+  }
+
+  @keyframes loaderSpin {
+    to { transform: rotate(360deg); }
+  }
+
+  .loader-text {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 14px;
+    letter-spacing: 5px;
+    color: var(--cyan);
+    animation: loaderPulse 1.5s ease-in-out infinite;
+  }
+
+  @keyframes loaderPulse {
+    0%, 100% { opacity: 0.3; }
+    50% { opacity: 1; }
+  }
+
+  /* Navbar */
+  .navbar {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100vw;
+    padding: 20px 5vw;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 50;
+    background: linear-gradient(180deg, rgba(10,10,18,0.8), transparent);
+  }
+
+  .nav-logo {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 16px;
+    font-weight: 900;
+    letter-spacing: 4px;
+    color: var(--cyan);
+    text-shadow: 0 0 10px rgba(0,240,255,0.5);
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 30px;
+    list-style: none;
+  }
+
+  .nav-links a {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 11px;
+    letter-spacing: 2px;
+    color: rgba(255,255,255,0.5);
+    text-decoration: none;
+    transition: color 0.3s, text-shadow 0.3s;
+  }
+
+  .nav-links a:hover {
+    color: var(--cyan);
+    text-shadow: 0 0 10px rgba(0,240,255,0.5);
+  }
+
+  /* Domain Expansion Badge */
+  .domain-badge {
+    position: fixed;
+    top: 50%;
+    right: -200px;
+    transform: translateY(-50%);
+    z-index: 15;
+    writing-mode: vertical-rl;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 10px;
+    letter-spacing: 5px;
+    color: rgba(0,240,255,0.3);
+    transition: right 0.5s ease;
+  }
+
+  .domain-badge.visible { right: 20px; }
+
+  /* Subtitle text */
+  .hero-subtitle {
+    position: fixed;
+    bottom: 20%;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 8;
+    text-align: center;
+    pointer-events: none;
+  }
+
+  .hero-subtitle .line-1 {
+    font-family: 'Orbitron', sans-serif;
+    font-size: clamp(10px, 1.5vw, 14px);
+    letter-spacing: 8px;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.4);
+    margin-bottom: 10px;
+  }
+
+  .hero-subtitle .line-2 {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: clamp(14px, 2vw, 20px);
+    font-weight: 300;
+    color: rgba(255,255,255,0.25);
+    letter-spacing: 4px;
+  }
+
+  /* Scroll indicator */
+  .scroll-indicator {
+    position: fixed;
+    bottom: 5%;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 15;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    opacity: 0.5;
+    animation: scrollBounce 2s ease-in-out infinite;
+  }
+
+  .scroll-indicator span {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 9px;
+    letter-spacing: 3px;
+    color: rgba(255,255,255,0.4);
+  }
+
+  .scroll-arrow {
+    width: 20px; height: 20px;
+    border-right: 2px solid rgba(255,255,255,0.4);
+    border-bottom: 2px solid rgba(255,255,255,0.4);
+    transform: rotate(45deg);
+  }
+
+  @keyframes scrollBounce {
+    0%, 100% { transform: translateX(-50%) translateY(0); }
+    50% { transform: translateX(-50%) translateY(10px); }
+  }
+
+  .scroll-indicator.hidden { opacity: 0; pointer-events: none; transition: opacity 0.5s; }
+
+  /* Stats bar */
+  .stats-bar {
+    position: fixed;
+    bottom: 0; left: 0;
+    width: 100vw;
+    height: 40px;
+    background: rgba(10,10,18,0.8);
+    backdrop-filter: blur(10px);
+    border-top: 1px solid rgba(0,240,255,0.1);
+    z-index: 50;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 60px;
+    padding: 0 20px;
+  }
+
+  .stat-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .stat-item .stat-label {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 9px;
+    letter-spacing: 2px;
+    color: rgba(255,255,255,0.3);
+    text-transform: uppercase;
+  }
+
+  .stat-item .stat-val {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--cyan);
+  }
+
+  .stat-dot {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--cyan);
+    box-shadow: 0 0 10px rgba(0,240,255,0.8);
+  }
+</style>
+</head>
+<body>
+
+<!-- Loading Screen -->
+<div class="loader" id="loader">
+  <div class="loader-ring"></div>
+  <div class="loader-text">INITIALIZING CURSED ENERGY</div>
+</div>
+
+<!-- Custom Cursor -->
+<div class="cursor-dot" id="cursorDot"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- Scroll Progress -->
+<div class="scroll-progress" id="scrollProgress"></div>
+
+<!-- Layer 1: Background -->
+<div class="bg-void">
+  <div class="nebula"></div>
+  <div class="stars"></div>
+</div>
+
+<!-- Cursed Energy Wisps -->
+<div class="wisps-container" id="wispsContainer"></div>
+
+<!-- Navbar -->
+<nav class="navbar">
+  <div class="nav-logo">呪術廻戦</div>
+  <ul class="nav-links">
+    <li><a href="#hero">HERO</a></li>
+    <li><a href="#techniques">TECHNIQUES</a></li>
+    <li><a href="#domain">DOMAIN</a></li>
+  </ul>
+</nav>
+
+<!-- Layer 2: Background Text -->
+<div class="bg-text-layer" id="bgTextLayer">
+  <div class="satoro-text">SATORU</div>
+</div>
+
+<!-- Layer 3: Gojo -->
+<div class="gojo-container" id="gojoContainer">
+  <div class="gojo-card" id="gojoCard">
+    <img src="IMAGE_PLACEHOLDER" alt="Satoru Gojo" id="gojoImg" />
+    <div class="gojo-overlay"></div>
+    <div class="gojo-energy-border"></div>
+    <div class="six-eyes-glow" id="sixEyesGlow"></div>
+  </div>
+</div>
+
+<!-- Layer 4: Floating UI Cards -->
+<div class="ui-cards-layer" id="uiCardsLayer">
+  <div class="ui-card card-1" data-tilt>
+    <div class="card-label">Cursed Energy</div>
+    <div class="card-value">∞</div>
+    <div class="card-bar"><div class="card-bar-fill" style="width:100%"></div></div>
+  </div>
+  <div class="ui-card card-2" data-tilt>
+    <div class="card-label">Rank</div>
+    <div class="card-value">SPECIAL</div>
+    <div class="card-bar"><div class="card-bar-fill" style="width:100%"></div></div>
+  </div>
+  <div class="ui-card card-3" data-tilt>
+    <div class="card-label">Technique</div>
+    <div class="card-value">LIMITLESS</div>
+    <div class="card-bar"><div class="card-bar-fill" style="width:95%"></div></div>
+  </div>
+  <div class="ui-card card-4" data-tilt>
+    <div class="card-label">Domain</div>
+    <div class="card-value">UNLIMITED</div>
+    <div class="card-bar"><div class="card-bar-fill" style="width:100%"></div></div>
+  </div>
+</div>
+
+<!-- Foreground GOJO Text -->
+<div class="fg-text-layer" id="fgTextLayer">
+  <div class="gojo-kinetic" id="kineticText">
+    <span class="letter">G</span><span class="letter">O</span><span class="letter">J</span><span class="letter">O</span>
+  </div>
+</div>
+
+<!-- Hero Subtitle -->
+<div class="hero-subtitle" id="heroSubtitle">
+  <div class="line-1">THE STRONGEST SORCERER</div>
+  <div class="line-2">Tokyo Jujutsu High — Special Grade</div>
+</div>
+
+<!-- Scroll Indicator -->
+<div class="scroll-indicator" id="scrollIndicator">
+  <span>SCROLL</span>
+  <div class="scroll-arrow"></div>
+</div>
+
+<!-- Hollow Purple Button -->
+<div class="explore-container" id="exploreContainer">
+  <button class="explore-btn" id="exploreBtn">
+    <span class="btn-text">EXPLORE</span>
+  </button>
+</div>
+
+<!-- Domain Badge -->
+<div class="domain-badge" id="domainBadge">域展開 — INFINITY</div>
+
+<!-- Scroll Container -->
+<div class="scroll-container">
+  <!-- Hero Scroll Section -->
+  <section class="hero-section" id="hero"></section>
+
+  <!-- Techniques Section -->
+  <section class="techniques-section" id="techniques">
+    <h2 class="section-title" data-reveal>CURSED TECHNIQUES</h2>
+    <div class="techniques-grid">
+      <div class="technique-card" data-reveal>
+        <div class="technique-icon">✦</div>
+        <div class="technique-name">Infinity (無下限)</div>
+        <div class="technique-desc">The absolute space that slows anything approaching Gojo to a halt. Based on the convergence of an infinite series, nothing can ever reach him.</div>
+        <span class="technique-tag">PASSIVE</span>
+      </div>
+      <div class="technique-card" data-reveal>
+        <div class="technique-icon">◉</div>
+        <div class="technique-name">Red / Blue (蒼・赫)</div>
+        <div class="technique-desc">The Limitless technique manifests as Red (repulsion/attraction) and Blue (amplified attraction). Their combination birthed the forbidden Hollow Purple.</div>
+        <span class="technique-tag">ACTIVE</span>
+      </div>
+      <div class="technique-card" data-reveal>
+        <div class="technique-icon">◆</div>
+        <div class="technique-name">Hollow Purple (虚式・茈)</div>
+        <div class="technique-desc">The forbidden technique that erases matter from existence. A convergence of Red and Blue that creates an imaginary mass of pure annihilation.</div>
+        <span class="technique-tag">FORBIDDEN</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Red Section -->
+  <section class="red-section" id="redSection">
+    <div class="red-circle"></div>
+    <div class="red-content">
+      <h2 data-reveal>紅</h2>
+      <p data-reveal>Amplified Limitless — The repulsive force that obliterates everything in its path. A technique born from the convergence of cursed energy at its most destructive extreme.</p>
+    </div>
+  </section>
+
+  <!-- Hollow Purple Section -->
+  <section class="purple-section" id="purpleSection">
+    <div class="purple-void"></div>
+    <div class="purple-content">
+      <h2 data-reveal>虚式・茈</h2>
+      <p data-reveal>When Red and Blue converge, reality itself fractures. Hollow Purple is the ultimate expression of the Limitless — the power to erase existence between two points.</p>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <p>© 2026 JUJUTSU KAISEN — SATORU GOJO LANDING EXPERIENCE</p>
+  </footer>
+</div>
+
+<!-- Stats Bar -->
+<div class="stats-bar">
+  <div class="stat-item">
+    <div class="stat-dot"></div>
+    <span class="stat-label">Status</span>
+    <span class="stat-val">ACTIVE</span>
+  </div>
+  <div class="stat-item">
+    <div class="stat-dot" style="background:var(--purple);box-shadow:0 0 10px rgba(176,38,255,0.8)"></div>
+    <span class="stat-label">Cursed Energy</span>
+    <span class="stat-val">∞</span>
+  </div>
+  <div class="stat-item">
+    <div class="stat-dot" style="background:var(--red);box-shadow:0 0 10px rgba(255,42,77,0.8)"></div>
+    <span class="stat-label">Domain</span>
+    <span class="stat-val">READY</span>
+  </div>
+</div>
+
+<!-- Flash Overlay -->
+<div class="flash-overlay" id="flashOverlay"></div>
+
+<!-- Hollow Purple Overlay -->
+<div class="hollow-purple-overlay" id="hollowPurpleOverlay"></div>
+
+<!-- GSAP -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+
+<script>
+// ==================== INITIALIZATION ====================
+gsap.registerPlugin(ScrollTrigger);
+
+// Image placeholder replacement
+const gojoImg = document.getElementById('gojoImg');
+const gojoCard = document.getElementById('gojoCard');
+
+// Replace with the generated image
+const imageUrl = 'https://i.imgur.com/placeholder.jpg'; // Will be replaced below
+
+// ==================== LOADER ====================
+window.addEventListener('load', () => {
+  setTimeout(() => {
+    const loader = document.getElementById('loader');
+    gsap.to(loader, {
+      opacity: 0,
+      duration: 0.8,
+      ease: 'power2.inOut',
+      onComplete: () => {
+        loader.style.display = 'none';
+        initAnimations();
+      }
+    });
+  }, 1500);
+});
+
+function initAnimations() {
+  // ==================== CURSOR ====================
+  const cursorDot = document.getElementById('cursorDot');
+  const cursorRing = document.getElementById('cursorRing');
+  let mouseX = window.innerWidth / 2, mouseY = window.innerHeight / 2;
+  let ringX = mouseX, ringY = mouseY;
+
+  document.addEventListener('mousemove', (e) => {
+    mouseX = e.clientX;
+    mouseY = e.clientY;
+    cursorDot.style.left = mouseX - 4 + 'px';
+    cursorDot.style.top = mouseY - 4 + 'px';
+  });
+
+  function animateCursor() {
+    ringX += (mouseX - ringX) * 0.15;
+    ringY += (mouseY - ringY) * 0.15;
+    cursorRing.style.left = ringX - 20 + 'px';
+    cursorRing.style.top = ringY - 20 + 'px';
+    requestAnimationFrame(animateCursor);
+  }
+  animateCursor();
+
+  // ==================== CURSED ENERGY WISPS ====================
+  const wispsContainer = document.getElementById('wispsContainer');
+  for (let i = 0; i < 40; i++) {
+    const wisp = document.createElement('div');
+    wisp.classList.add('wisp');
+    wisp.style.left = Math.random() * 100 + 'vw';
+    wisp.style.top = Math.random() * 100 + 'vh';
+    wisp.style.height = Math.random() * 80 + 30 + 'px';
+    wisp.style.background = `linear-gradient(180deg, ${Math.random() > 0.5 ? 'rgba(176,38,255,0.4)' : 'rgba(0,240,255,0.3)'}, transparent)`;
+    wisp.style.filter = `blur(${Math.random() * 3 + 1}px)`;
+    wispsContainer.appendChild(wisp);
+
+    gsap.to(wisp, {
+      y: -200 - Math.random() * 300,
+      x: Math.random() * 100 - 50,
+      opacity: Math.random() * 0.5 + 0.1,
+      duration: Math.random() * 6 + 4,
+      repeat: -1,
+      delay: Math.random() * 4,
+      ease: 'none'
+    });
+  }
+
+  // ==================== NEBULA PARALLAX ====================
+  const nebula = document.querySelector('.nebula');
+  document.addEventListener('mousemove', (e) => {
+    const x = (e.clientX / window.innerWidth - 0.5) * 30;
+    const y = (e.clientY / window.innerHeight - 0.5) * 30;
+    gsap.to(nebula, { x, y, duration: 2, ease: 'power2.out' });
+  });
+
+  // ==================== GOJO MOUSE TILT ====================
+  const gojoContainer = document.getElementById('gojoContainer');
+  document.addEventListener('mousemove', (e) => {
+    const x = (e.clientX / window.innerWidth - 0.5) * 20;
+    const y = (e.clientY / window.innerHeight - 0.5) * -15;
+    gsap.to(gojoContainer, {
+      rotationY: x,
+      rotationX: y,
+      duration: 0.5,
+      ease: 'power2.out'
+    });
+  });
+
+  // ==================== UI CARDS MOUSE TILT ====================
+  document.querySelectorAll('.ui-card').forEach(card => {
+    card.addEventListener('mousemove', (e) => {
+      const rect = card.getBoundingClientRect();
+      const x = ((e.clientX - rect.left) / rect.width - 0.5) * 15;
+      const y = ((e.clientY - rect.top) / rect.height - 0.5) * -15;
+      gsap.to(card, { rotationY: x, rotationX: y, duration: 0.3, ease: 'power2.out' });
+    });
+    card.addEventListener('mouseleave', () => {
+      gsap.to(card, { rotationY: 0, rotationX: 0, duration: 0.5, ease: 'power2.out' });
+    });
+  });
+
+  // ==================== SCROLL TRIGGER: PARALLAX ====================
+  const bgTextLayer = document.getElementById('bgTextLayer');
+  const fgTextLayer = document.getElementById('fgTextLayer');
+  const uiCardsLayer = document.getElementById('uiCardsLayer');
+  const heroSubtitle = document.getElementById('heroSubtitle');
+  const exploreContainer = document.getElementById('exploreContainer');
+  const scrollIndicator = document.getElementById('scrollIndicator');
+  const domainBadge = document.getElementById('domainBadge');
+
+  // Horizontal Scroll-Parallax
+  gsap.to(bgTextLayer, {
+    x: -window.innerWidth * 0.4,
+    scrollTrigger: {
+      trigger: '.hero-section',
+      start: 'top top',
+      end: 'bottom top',
+      scrub: 1
+    }
+  });
+
+  gsap.to(fgTextLayer, {
+    x: window.innerWidth * 0.3,
+    scrollTrigger: {
+      trigger: '.hero-section',
+      start: 'top top',
+      end: 'bottom top',
+      scrub: 1
+    }
+  });
+
+  // ==================== SCROLL 1: Camera Zoom + Cyan Flash ====================
+  ScrollTrigger.create({
+    trigger: '.hero-section',
+    start: '20% top',
+    end: '40% top',
+    scrub: 1,
+    onEnter: () => {
+      gsap.to(gojoContainer, { scale: 1.8, duration: 0.5, ease: 'power2.out' });
+      gsap.to(document.getElementById('sixEyesGlow'), {
+        opacity: 1, scale: 2, duration: 0.3,
+        onComplete: () => {
+          const flash = document.getElementById('flashOverlay');
+          gsap.fromTo(flash, { opacity: 0 }, { opacity: 0.8, duration: 0.05, onComplete: () => {
+            gsap.to(flash, { opacity: 0, duration: 0.5 });
+          }});
+        }
+      });
+    },
+    onLeaveBack: () => {
+      gsap.to(gojoContainer, { scale: 1, duration: 0.5 });
+    }
+  });
+
+  // ==================== SCROLL 2: Red Pose + Shatter ====================
+  ScrollTrigger.create({
+    trigger: '.hero-section',
+    start: '50% top',
+    end: '70% top',
+    scrub: 1,
+    onEnter: () => {
+      gsap.to(gojoContainer, { rotation: -8, scale: 1.3, duration: 0.5 });
+
+      // Shatter UI Cards
+      document.querySelectorAll('.ui-card').forEach((card, i) => {
+        gsap.to(card, {
+          x: (Math.random() - 0.5) * 500,
+          y: (Math.random() - 0.5) * 500,
+          rotation: Math.random() * 360,
+          opacity: 0,
+          scale: 0,
+          duration: 0.6 + i * 0.1,
+          ease: 'power3.in'
+        });
+      });
+
+      // Create shatter particles
+      for (let i = 0; i < 20; i++) {
+        const particle = document.createElement('div');
+        particle.classList.add('shatter-particle');
+        particle.style.left = Math.random() * window.innerWidth + 'px';
+        particle.style.top = Math.random() * window.innerHeight + 'px';
+        particle.style.width = Math.random() * 6 + 2 + 'px';
+        particle.style.height = Math.random() * 6 + 2 + 'px';
+        document.body.appendChild(particle);
+
+        gsap.to(particle, {
+          x: (Math.random() - 0.5) * 800,
+          y: (Math.random() - 0.5) * 800,
+          opacity: 0,
+          duration: 1 + Math.random(),
+          onComplete: () => particle.remove()
+        });
+      }
+    }
+  });
+
+  // ==================== SCROLL 3: Hollow Purple ====================
+  ScrollTrigger.create({
+    trigger: '#purpleSection',
+    start: 'top center',
+    onEnter: () => {
+      const overlay = document.getElementById('hollowPurpleOverlay');
+      overlay.style.background = 'rgba(176,38,255,0.15)';
+      gsap.fromTo(overlay, { opacity: 0 }, {
+        opacity: 1, duration: 0.1, onComplete: () => {
+          gsap.to(overlay, { opacity: 0, duration: 0.2 });
+        }
+      });
+    }
+  });
+
+  // ==================== SCROLL PROGRESS ====================
+  window.addEventListener('scroll', () => {
+    const scrollPercent = (window.scrollY / (document.body.scrollHeight - window.innerHeight)) * 100;
+    document.getElementById('scrollProgress').style.width = scrollPercent + '%';
+
+    // Hide scroll indicator
+    if (window.scrollY > 200) {
+      scrollIndicator.classList.add('hidden');
+    } else {
+      scrollIndicator.classList.remove('hidden');
+    }
+
+    // Show domain badge
+    if (window.scrollY > 500) {
+      domainBadge.classList.add('visible');
+    } else {
+      domainBadge.classList.remove('visible');
+    }
+  });
+
+  // ==================== KINETIC TYPOGRAPHY STAGGER ====================
+  const letters = document.querySelectorAll('.gojo-kinetic .letter');
+  letters.forEach((letter, i) => {
+    gsap.to(letter, {
+      opacity: 1,
+      y: 0,
+      rotateX: 0,
+      duration: 0.6,
+      delay: 0.8 + i * 0.1,
+      ease: 'back.out(1.7)'
+    });
+  });
+
+  // ==================== FLOATING CARDS ANIMATION ====================
+  document.querySelectorAll('.ui-card').forEach((card, i) => {
+    gsap.to(card, {
+      y: Math.sin(i) * 20,
+      duration: 2 + i * 0.5,
+      repeat: -1,
+      yoyo: true,
+      ease: 'sine.inOut'
+    });
+  });
+
+  // ==================== EXPLORE BUTTON - GRAVITATIONAL PULL ====================
+  const exploreBtn = document.getElementById('exploreBtn');
+  let gravParticles = [];
+
+  // Create ambient particles around button
+  function createAmbientParticles() {
+    for (let i = 0; i < 15; i++) {
+      const particle = document.createElement('div');
+      particle.classList.add('grav-particle');
+      const angle = (i / 15) * Math.PI * 2;
+      const radius = 80 + Math.random() * 40;
+      particle.style.left = '50%';
+      particle.style.top = '92%';
+      particle.style.background = Math.random() > 0.5 ? 'var(--cyan)' : 'var(--purple)';
+      particle.style.opacity = 0.4;
+      document.body.appendChild(particle);
+
+      // Orbit animation
+      gsap.to(particle, {
+        rotation: 360,
+        transformOrigin: `${-Math.cos(angle) * radius}px ${-Math.sin(angle) * radius}px`,
+        duration: 3 + Math.random() * 2,
+        repeat: -1,
+        ease: 'none'
+      });
+
+      // Floating
+      gsap.to(particle, {
+        x: Math.cos(angle) * radius + Math.random() * 20 - 10,
+        y: Math.sin(angle) * radius + Math.random() * 20 - 10,
+        duration: 2,
+        repeat: -1,
+        yoyo: true,
+        ease: 'sine.inOut'
+      });
+
+      gravParticles.push(particle);
+    }
+  }
+  createAmbientParticles();
+
+  exploreBtn.addEventListener('mouseenter', () => {
+    // Gravitational pull effect
+    gravParticles.forEach((p, i) => {
+      gsap.to(p, {
+        x: (Math.random() - 0.5) * 30,
+        y: (Math.random() - 0.5) * 30,
+        scale: 1.5,
+        opacity: 0.8,
+        duration: 0.5,
+        ease: 'power2.in',
+        delay: i * 0.03
+      });
+    });
+  });
+
+  exploreBtn.addEventListener('mouseleave', () => {
+    gravParticles.forEach((p, i) => {
+      gsap.to(p, {
+        scale: 1,
+        opacity: 0.4,
+        duration: 0.5,
+        ease: 'power2.out'
+      });
+    });
+  });
+
+  exploreBtn.addEventListener('click', () => {
+    exploreBtn.classList.add('active');
+    setTimeout(() => exploreBtn.classList.remove('active'), 600);
+
+    // Pull all particles in
+    gravParticles.forEach(p => {
+      gsap.to(p, {
+        x: 0, y: 0, scale: 0, opacity: 0,
+        duration: 0.4, ease: 'power3.in',
+        onComplete: () => {
+          gsap.to(p, { opacity: 0.4, duration: 0.3, delay: 0.5 });
+        }
+      });
+    });
+
+    // Hollow Purple flash
+    const overlay = document.getElementById('hollowPurpleOverlay');
+    overlay.style.background = 'rgba(176,38,255,0.3)';
+    gsap.fromTo(overlay, { opacity: 0 }, {
+      opacity: 1, duration: 0.1,
+      onComplete: () => gsap.to(overlay, { opacity: 0, duration: 0.3 })
+    });
+  });
+
+  // ==================== REVEAL ANIMATIONS ====================
+  gsap.utils.toArray('[data-reveal]').forEach(el => {
+    gsap.from(el, {
+      scrollTrigger: {
+        trigger: el,
+        start: 'top 80%',
+        toggleActions: 'play none none reverse'
+      },
+      y: 60,
+      opacity: 0,
+      duration: 0.8,
+      ease: 'power3.out'
+    });
+  });
+
+  // ==================== TECHNIQUE CARDS STAGGER ====================
+  gsap.from('.technique-card', {
+    scrollTrigger: {
+      trigger: '.techniques-grid',
+      start: 'top 70%'
+    },
+    y: 80,
+    opacity: 0,
+    stagger: 0.2,
+    duration: 0.8,
+    ease: 'power3.out'
+  });
+
+  // ==================== SIX EYES GLOW INTENSITY ON SCROLL ====================
+  ScrollTrigger.create({
+    trigger: '.hero-section',
+    start: 'top top',
+    end: 'bottom top',
+    scrub: 1,
+    onUpdate: (self) => {
+      const progress = self.progress;
+      const glowIntensity = 0.6 + progress * 0.4;
+      const glowScale = 1 + progress * 0.5;
+      gsap.set(document.getElementById('sixEyesGlow'), {
+        opacity: glowIntensity,
+        scale: glowScale
+      });
+    }
+  });
+
+  // ==================== BACKGROUND TEXT OPACITY ====================
+  ScrollTrigger.create({
+    trigger: '.hero-section',
+    start: 'top top',
+    end: 'bottom top',
+    scrub: 1,
+    onUpdate: (self) => {
+      gsap.set(bgTextLayer.querySelector('.satoro-text'), {
+        opacity: 1 - self.progress * 0.8
+      });
+    }
+  });
+
+  // ==================== NEBULA COLOR SHIFT ON SCROLL ====================
+  ScrollTrigger.create({
+    trigger: '.hero-section',
+    start: 'top top',
+    end: 'bottom top',
+    scrub: 1,
+    onUpdate: (self) => {
+      const p = self.progress;
+      const r = Math.round(176 * (1 - p) + 255 * p);
+      const g = Math.round(38 * (1 - p) + 42 * p);
+      const b = Math.round(255 * (1 - p) + 77 * p);
+      gsap.set('.nebula', {
+        filter: `hue-rotate(${p * 40}deg) brightness(${1 - p * 0.3})`
+      });
+    }
+  });
+}
+</script>
+</body>
+</html>
